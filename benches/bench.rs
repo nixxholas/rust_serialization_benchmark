@@ -65,6 +65,8 @@ use rust_serialization_benchmark::bench_serde_json;
 use rust_serialization_benchmark::bench_simd_json;
 #[cfg(feature = "speedy")]
 use rust_serialization_benchmark::bench_speedy;
+#[cfg(feature = "wincode")]
+use rust_serialization_benchmark::bench_wincode;
 #[cfg(feature = "wiring")]
 use rust_serialization_benchmark::bench_wiring;
 
@@ -276,6 +278,9 @@ fn bench_log(c: &mut Criterion) {
     #[cfg(feature = "speedy")]
     bench_speedy::bench_borrowable(BENCH, c, &data);
 
+    #[cfg(feature = "wincode")]
+    bench_wincode::bench(BENCH, c, &data);
+
     #[cfg(feature = "nanoserde")]
     bench_nanoserde::bench(BENCH, c, &data);
 
@@ -470,6 +475,8 @@ fn bench_mesh(c: &mut Criterion) {
 
     #[cfg(feature = "speedy")]
     bench_speedy::bench(BENCH, c, &data);
+
+    // wincode doesn't support f32/f64 types
 
     #[cfg(feature = "nanoserde")]
     bench_nanoserde::bench(BENCH, c, &data);
@@ -673,6 +680,8 @@ fn bench_minecraft_savedata(c: &mut Criterion) {
     #[cfg(feature = "speedy")]
     bench_speedy::bench_borrowable(BENCH, c, &data);
 
+    // wincode doesn't support f32/f64 types
+
     #[cfg(feature = "nanoserde")]
     bench_nanoserde::bench(BENCH, c, &data);
 
@@ -854,6 +863,8 @@ fn bench_mk48(c: &mut Criterion) {
 
     #[cfg(feature = "speedy")]
     bench_speedy::bench(BENCH, c, &data);
+
+    // wincode doesn't support f32/f64 types
 
     #[cfg(feature = "nanoserde")]
     bench_nanoserde::bench(BENCH, c, &data);
